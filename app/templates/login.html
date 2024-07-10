@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+    <header lang="pt-br">
+        <meta charset="utf-8">
+        <title>
+            Olá mundo!
+        </title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+
+    </header>
+
+    <body>
+
+
+
+        <form action="/loginTeste" method="post">
+            <label for="nome">NOME</label>
+            <input type="text" name='nome' id="nome" required placeholder="Digite seu nome">
+            <label for="senha" id="senha">SENHA</label>
+            <input type="password" name="senha" id="senha" required placeholder="Digite uma senha">
+            <button type="submit" id="btn_login">
+                <span></span>
+                <span></span>
+                <span></span>
+                ENTRAR
+            </button>
+
+        <script src="{{ url_for('static', filename='jquery/jquery-3.7.1.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+        
+    </body>
+</html>

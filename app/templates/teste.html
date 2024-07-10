@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <title>TESTE LISTANDO COISAS A PARTIR DO BACKEND</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+</head>
+<body>
+    <h1>TESTE LISTANDO COISAS A PARTIR DO BACKEND</h1>
+    <div class="col-md">
+        <div class="row">
+            <h5>Apenas um novo teste</h5>
+        </div>
+    </div>
+    {% if user %}
+        <p>Bem-vindo {{ user }}!</p>
+    {% else %}
+        <p>Sem nome</p>
+    {% endif %}
+    <p></p>
+    <br><br>
+    <div class="row">
+        <div class="col-md-6" id="valores-container">
+            <!-- JavaScript will insert values here -->
+        </div>
+    </div>
+
+    <!-- Embed JSON data using a script tag -->
+    <script id="valores-data" type="application/json">
+        {{ valores | tojson }}
+    </script>
+
+    <script id="valores-data2" type="application/json">
+        {{ valores2 | tojson }}
+    </script>
+
+    <script>
+        // Convert the Jinja variable to a JavaScript variable
+        
+        // Get the container element
+        const container = document.getElementById('valores-container');
+        const valoresData =  JSON.parse(document.getElementById('valores-data').textContent);
+        const valoresData2 =  JSON.parse(document.getElementById('valores-data2').textContent);
+
+        // Insert each value as a paragraph element
+        valoresData2.forEach(function(valor) {
+            const p = document.createElement('p');
+            p.textContent = `Usuario = ${valor}`;
+            container.appendChild(p);
+        });
+    </script>
+    
+    <p>Separação</p><br><br><br><br><br><br>
+
+    <div class="row">
+        <div class="col-md-6">
+            {%for i in valores%}
+                <p>Usuario = {{i}}</p>
+            {%endfor%}
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='jquery/jquery-3.7.1.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+</body>
+</html>
