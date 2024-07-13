@@ -17,3 +17,6 @@ server {
 
 sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/
 
+(comandavenv) hassan@raspberrypi:~/comandaoffline $ ls -l /etc/nginx/sites-enabled
+total 0
+lrwxrwxrwx 1 root root 34 jul 13 15:24 default -> /etc/nginx/sites-available/default
