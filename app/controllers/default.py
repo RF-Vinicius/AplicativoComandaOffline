@@ -17,4 +17,9 @@ def login():
     print(nome)
     
     return redirect('/')
+
+
+@app.route("/testebootstrap")
+def testebootstrap():
+    return render_template('testebootstrap.html')
     

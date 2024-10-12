@@ -9,3 +9,4 @@ def teste(name):
     valores2 = ['Ana', 'Beatriz', 'Camila', 'anabeatriz', 'Beatriz', 'Camila','Beatriz', 'Camila','Beatriz', 'Camila',]
     
     return render_template('teste.html', valores = valores, valores2=valores2)
+

@@ -12,5 +12,4 @@ migrate = Migrate(app, db)
 cli = FlaskGroup(app)
 
 
-from app.controllers import default
-from app.controllers import teste
+from app.controllers import default, teste, user
