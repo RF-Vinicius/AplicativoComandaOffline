@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0  shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/fontawesome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/brands.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/solid.css') }}">
     <title>Editar Usuário</title>
 </head>
 <body>
@@ -22,5 +28,10 @@
         
         <button type="submit">Salvar Alterações</button>
     </form>
+
+    <i class="fa-brands fa-github-square"></i>
+    <div class="alert alert-primary" role="alert">
+      Um simples alerta primary. Olha só!
+    </div>
 </body>
 </html>
