@@ -20,8 +20,9 @@ def create_user():
     password = request.form['password']
     name = request.form['name']
     email = request.form['email']
-    
-    new_user = User(username=username, password=password, name=name, email=email)
+    idPerfil = request.form['idPerfil']
+        
+    new_user = User(username=username, password=password, name=name, email=email, idPerfil=idPerfil)
     db.session.add(new_user)
     db.session.commit()
     

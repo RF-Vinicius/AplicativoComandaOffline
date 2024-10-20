@@ -4,7 +4,7 @@ from  app import app
 
 @app.route("/<user>")
 @app.route("/", defaults={"user":None})
-def index(user):
+def login2(user):
     return render_template('login.html',
                            user=user)
 
@@ -22,4 +22,8 @@ def login():
 @app.route("/testebootstrap")
 def testebootstrap():
     return render_template('testebootstrap.html')
+
+@app.route("/index")
+def index():
+    return render_template('index.html')
     

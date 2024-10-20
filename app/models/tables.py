@@ -10,12 +10,13 @@ class User(db.Model):
     email = db.Column(db.String, unique=True)
     idPerfil = db.Column(db.Integer, db.ForeignKey('perfil.id', name='fk_user_perfil'))
     
-    def __init__(self, username, password, name, email):
+    def __init__(self, username, password, name, email, idPerfil):
         self.username = username
         self.password = password
         self.name = name
         self.email = email
-    
+        self.idPerfil = idPerfil
+            
     def __repr__(self):
         return "<User %r>" % self.username
 
