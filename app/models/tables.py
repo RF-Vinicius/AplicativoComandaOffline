@@ -42,19 +42,14 @@ class Cliente(db.Model):
     
     id = db.Column(db.Integer, primary_key=True)
     nome = db.Column(db.String)
-    cpf = db.Column(db.String)
     email = db.Column(db.String)
     telefone = db.Column(db.String)
-    endereco = db.Column(db.String)
     idMesa = db.Column(db.Integer)
     
-    def __init__(self, nome, cpf, email, telefone, endereco, idUser, idMesa):
+    def __init__(self, nome, email, telefone, idMesa):
         self.nome = nome
-        self.cpf = cpf
         self.email = email
         self.telefone = telefone
-        self.endereco = endereco
-        self.idUser = idUser
         self.idMesa = idMesa
     
     def __repr__(self):

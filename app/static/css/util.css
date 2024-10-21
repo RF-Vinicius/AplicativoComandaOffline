@@ -1,0 +1,20 @@
+.btn-custom-primary {
+    background-color: #C1F4FF; /* Cor de fundo personalizada (tomate) */
+    color: #2A2A2A; /* Cor do texto branca */
+    border: none; /* Remove a borda padrão */
+    padding: 12px 20px; /* Aumenta o padding para um botão maior */
+    font-size: 16px; /* Aumenta o tamanho da fonte */
+    font-weight: bold; /* Deixa o texto em negrito */
+    border-radius: 10px; /* Adiciona bordas arredondadas */
+    transition: background-color 0.3s, transform 0.2s; /* Adiciona transição para hover */
+}
+
+.btn-custom-primary:hover {
+    background-color: #3ED6F7; /* Cor mais escura no hover (laranja avermelhado) */
+    transform: translateY(-2px); /* Efeito de elevação ao passar o mouse */
+}
+
+.btn-custom-primary:active {
+    background-color: #3ED6F7; /* Mantém a cor original ao clicar */
+    transform: translateY(0); /* Remove o efeito de elevação */
+}
