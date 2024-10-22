@@ -1,6 +1,9 @@
 import hashlib
 import jwt
-from ...config import MY_SECRET, ALGORITHM
+#from app.util.token_provider import MY_SECRET, ALGORITHM
+
+MY_SECRET = "e0009c45e5cfac75d852788d3fccc9dc972709c4318353a477c05bc191050ab9"
+ALGORITHM = 'HS256'
 
 
 def encodeLogin(payload_data):
@@ -32,7 +35,7 @@ def verificar_token(token):
         return False
     
     decode = decodeLogin(token)
-    if decode and 'sub' in decode and decode['sub'] == "ConstruCode":
+    if decode and 'sub' in decode and decode['sub'] == "ComApp":
         return True
     
     return False

@@ -1,7 +1,7 @@
 from flask import render_template, redirect, request, flash, make_response
 from  app import app, db
 from app.models.tables import Cliente
-from app.util.token_provider import encodeLogin
+from app.util.token_provider import encodeLogin, verificar_token
 from datetime import datetime, timedelta
 
 
@@ -35,14 +35,18 @@ def cadastrarCliente():
     
     # Criar a resposta com o redirecionamento e definir o cookie
     response = make_response(redirect("/"))
-    response.set_cookie('jwt-token', token, expires=expiration_time, httponly=True, samesite='Lax')
+    response.set_cookie('cliente-token', token, expires=expiration_time, httponly=True, samesite='Lax')
 
     return response
 
 @app.route("/cadastro_cliente")
 def list_cliente():
+    token = request.cookies.get('cliente-token')
+    if not verificar_token(token):
+        return render_template('cadastro_cliente.html')
     users = Cliente.query.all()
     for user in users:
         print(f"Nome: {user.nome}, email: {user.email}, Telefone: {user.telefone}, idMesa: {user.idMesa}")
-    return render_template('cadastro_cliente.html')
+        
+    return redirect('index.html')
 
