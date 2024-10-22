@@ -1,10 +1,14 @@
-from flask import render_template, redirect, request, flash
+from flask import render_template, redirect, request, flash, make_response
 from  app import app, db
 from app.models.tables import Cliente
+from app.util.token_provider import encodeLogin
+from datetime import datetime, timedelta
 
 
 @app.route("/cadastrarCliente", methods=['POST'])
 def cadastrarCliente():
+    
+    #Cadastrar o cliente
     nome = request.form.get('nomeCliente')
     email = request.form.get('emailCliente')
     telefone = request.form.get('telefoneCliente')
@@ -15,8 +19,25 @@ def cadastrarCliente():
     db.session.add(new_cliente)
     db.session.commit()
     
-    flash(f'Usuário {nome} criado com sucesso! a mesa {idMesa}', 'success')
-    return redirect('/users')
+    #Salvar token na sessão do usuário
+    payload_data = {
+                        "sub": "ComApp",
+                        "name": nome,
+                        "email": email,
+                        "telefone": telefone,
+                        "idMesa": idMesa
+                    }
+                    
+    token = encodeLogin(payload_data)
+    expiration_time = datetime.now() + timedelta(hours=24)
+    
+    
+    
+    # Criar a resposta com o redirecionamento e definir o cookie
+    response = make_response(redirect("/"))
+    response.set_cookie('jwt-token', token, expires=expiration_time, httponly=True, samesite='Lax')
+
+    return response
 
 @app.route("/cadastro_cliente")
 def list_cliente():
