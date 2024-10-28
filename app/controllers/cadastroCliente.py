@@ -34,7 +34,7 @@ def cadastrarCliente():
     
     
     # Criar a resposta com o redirecionamento e definir o cookie
-    response = make_response(redirect("/"))
+    response = make_response(redirect("index"))
     response.set_cookie('cliente-token', token, expires=expiration_time, httponly=True, samesite='Lax')
 
     return response
@@ -48,5 +48,5 @@ def list_cliente():
     for user in users:
         print(f"Nome: {user.nome}, email: {user.email}, Telefone: {user.telefone}, idMesa: {user.idMesa}")
         
-    return redirect('index.html')
+    return redirect('index')
 

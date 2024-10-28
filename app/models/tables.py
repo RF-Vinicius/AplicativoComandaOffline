@@ -81,7 +81,7 @@ class CardapioOpcao(db.Model):
     disponivel = db.Column(db.Boolean)
     avaliacao = db.Column(db.Integer)
     
-    def __init__(self, descricao, observacao, ingredientes, preco, pathImg, idTipo, disponivel):
+    def __init__(self, descricao, observacao, ingredientes, preco, pathImg, idTipo, disponivel, avaliacao):
         self.descricao = descricao
         self.observacao = observacao
         self.ingredientes = ingredientes
@@ -89,6 +89,7 @@ class CardapioOpcao(db.Model):
         self.pathImg = pathImg
         self.idTipo = idTipo
         self.disponivel = disponivel
+        self.avaliacao = avaliacao
     
     
     def __repr__(self):
