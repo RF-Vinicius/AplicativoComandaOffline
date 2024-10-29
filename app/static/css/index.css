@@ -63,3 +63,9 @@ a {
     margin: 0;
     margin-left: 10px;
 }
+
+.mais-pedidos H2{
+    font-size: 16px;
+    font-weight: 500;
+    color:#313131;
+}
