@@ -1,25 +1,30 @@
 function criarListaTiposCardapio(tipoCardapio){
-    const listaContainer = documento.getElementById('lista-tipo-cardapio');
+    const listaContainer = document.getElementById('lista-tipo-cardapio');
     listaContainer.innerHTML = ''; // Limpa o container
 
     tipoCardapio.forEach(tipo => {
         pathImg = tipo.pathImg;
         descricao = tipo.descricao;
 
+        const linkCardapio = document.createElement('a');
+        linkCardapio.href = '/search?idTipo=' + tipo.id;
+
         const cardTipo = document.createElement('div');
         cardTipo.className = 'card-tipo-cardapio';
 
         const img = document.createElement('img');
-        img.src = pathImg;
+        img.src = "/static/imagensCardapio/" + pathImg;
         img.alt = descricao;
 
         const nome = document.createElement('p');
-        nome.textContent = tipo.nome;
+        nome.textContent = tipo.descricao;
 
         cardTipo.appendChild(img);
         cardTipo.appendChild(nome);
 
-        listaContainer.appendChild(cardTipo);
+        linkCardapio.appendChild(cardTipo);
+
+        listaContainer.appendChild(linkCardapio);
 
     }); 
 }

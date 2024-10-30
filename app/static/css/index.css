@@ -69,3 +69,21 @@ a {
     font-weight: 500;
     color:#313131;
 }
+
+.tipo-cardapio{
+    display: flex;
+    justify-content: space-between;
+}
+
+.card-tipo-cardapio{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.card-tipo-cardapio p {
+    font-size: 12px;
+    color: #313131;
+    margin-top: 4px;
+}

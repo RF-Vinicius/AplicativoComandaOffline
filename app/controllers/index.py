@@ -39,4 +39,4 @@ def getTipoCardapio():
             "pathImg": tipo.pathImg
         })
     
-    return jsonify(tipos)
+    return jsonify(listTipos)
