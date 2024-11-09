@@ -40,3 +40,60 @@ def getTipoCardapio():
         })
     
     return jsonify(listTipos)
+
+@app.route("/getMaisPedidos")
+def getMaisPedidos():
+    # Consulta para buscar as categorias e suas respectivas opções de cardápio
+    categorias = (
+        db.session.query(
+            CardapioTipo.id.label("tipo_id"),
+            CardapioTipo.descricao.label("tipo_descricao"),
+            CardapioTipo.pathImg.label("tipo_pathImg"),
+            CardapioOpcao.id.label("opcao_id"),
+            CardapioOpcao.descricao.label("opcao_descricao"),
+            CardapioOpcao.preco.label("opcao_preco"),
+            CardapioOpcao.pathImg.label("opcao_pathImg")
+        )
+        .outerjoin(CardapioOpcao, CardapioOpcao.idTipo == CardapioTipo.id)
+        .all()
+    )
+
+    # Dicionário para organizar os dados por categoria
+    data = {"Categorias": []}
+    categorias_dict = {}
+
+    # Processa o resultado da consulta
+    for row in categorias:
+        tipo_id = row.tipo_id
+
+        # Verifica se a categoria já foi adicionada
+        if tipo_id not in categorias_dict:
+            # Adiciona uma nova categoria com uma lista de opções vazia
+            categoria = {
+                "id": tipo_id,
+                "descricao": row.tipo_descricao,
+                "pathImg": row.tipo_pathImg,
+                "categoriaOpcao": []
+            }
+            categorias_dict[tipo_id] = categoria
+            data["Categorias"].append(categoria)
+
+        # Adiciona a opção dentro da categoria correspondente
+        if row.opcao_id is not None:  # Verifica se existe uma opção associada
+            opcao = {
+                "id": row.opcao_id,
+                "descricao": row.opcao_descricao,
+                "preco": row.opcao_preco,
+                "pathImg": row.opcao_pathImg
+            }
+            categorias_dict[tipo_id]["categoriaOpcao"].append(opcao)
+
+    # Retorna o JSON com a estrutura desejada
+    x = jsonify(data)
+    return jsonify(data)
+
+
+
+if __name__ == "__main__":
+    app.run()
+    print(getMaisPedidos())
