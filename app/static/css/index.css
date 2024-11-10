@@ -65,9 +65,10 @@ a {
 }
 
 .mais-pedidos H2{
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 500;
     color:#313131;
+    margin: 0;
 }
 
 .tipo-cardapio{
@@ -107,7 +108,7 @@ a {
     margin-top: 10px;
     padding: 4px;
     border-radius: 8px;
-    background-color: #F2F2F2;
+    background-color: #f5f5f5;
     height: auto;
 }
 
@@ -125,8 +126,12 @@ a {
     line-height: 1; /* Ajusta a altura da linha para minimizar o espaço vertical */            /* Define a largura máxima do parágrafo */
 }
 
+.container-tipo-mais-pedido {
+    margin-bottom: 12px;
+}
+
 .carousel-control-prev-icon,
 .carousel-control-next-icon {
-    background-color: black !important; /* Cor sólida */
+    background-color: rgb(179, 176, 176) !important; /* Cor sólida */
     width: 20px !important;  /* Ajuste o tamanho conforme necessário */
 }

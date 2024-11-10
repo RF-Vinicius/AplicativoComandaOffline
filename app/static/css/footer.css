@@ -1,0 +1,30 @@
+/* Estilos para o menu inferior */
+.bottom-menu {
+    position: fixed;
+    bottom: 0;
+    left: 0;              /* Garante que o menu comece na borda esquerda */
+    width: 100%;          /* Ocupa 100% da largura da tela */
+    background-color: #333;
+    padding: 10px 0;
+    color: white;
+    z-index: 1000;
+}
+
+.menu-item {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu-item i {
+    font-size: 16px;
+}
+
+.menu-item p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.menu-item.active {
+    color: #00aaff; /* Ajuste a cor ativa conforme necessário */
+}

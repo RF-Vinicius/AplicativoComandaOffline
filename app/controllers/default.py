@@ -23,4 +23,3 @@ def login():
 def testebootstrap():
     return render_template('testebootstrap.html')
 
-

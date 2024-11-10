@@ -141,7 +141,7 @@ async function fetchTiposCardapio() {
 async function fetchMaisPedidos() {
     try {
         // Faz a requisição para a rota Flask que retorna o JSON
-        const response = await fetch('/getMaisPedidos');
+        const response = await fetch('/getCategoriaOpcao');
         const maisPedidos = await response.json();
 
         // Chama a função para criar a lista com os dados recebidos
