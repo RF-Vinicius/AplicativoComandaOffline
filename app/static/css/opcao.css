@@ -1,0 +1,47 @@
+.topo-opcao{
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    align-items: center;
+    margin: 0 0 0px 0;
+    align-items: center;
+    height: 32px;
+}
+
+.topo-opcao H3 {
+    font-size: 14px;
+    margin-left: 12px;
+}
+
+#img-opcao{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+#img-opcao img{
+    height: 150px;
+}
+
+#descricao-opcao H4 {
+    font-size: 16px;
+    margin: 0;
+    color: #313131;
+}
+
+#descricao-opcao H5 {
+    font-size: 14px;
+    margin: 0;
+    color: #313131;
+}
+
+#descricao-opcao P {
+    font-size: 14px;
+    margin: 0;
+    font-weight: 300;
+    color: #313131;
+}
