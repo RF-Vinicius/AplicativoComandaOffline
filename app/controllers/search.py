@@ -1,7 +1,7 @@
 from flask import render_template, redirect, request, flash, make_response, jsonify
 from  app import app, db
 from app.models.tables import Cliente, Mesa, CardapioOpcao, CardapioTipo
-from app.controllers.categoria import getCategoriaOpcao
+from app.controllers.categoria import getCategoriaOpcao, getTipoCardapio
 from app.util.token_provider import decodeLogin, verificar_token
 from datetime import datetime, timedelta
 
@@ -17,8 +17,8 @@ def search():
         try:
             if idTipo:
                 
-                x = getCategoriaOpcao(idTipo)
-                print(x)
+                categorias = getTipoCardapio()
+
             return render_template('search.html')
         
         except:

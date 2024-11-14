@@ -1,0 +1,69 @@
+.filter-topo{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 0px 0;
+}
+.back{
+    margin-right: 8px;
+}
+
+#search-cardapio {
+    font-size: 14px;
+}
+
+.custom-select, .custom-select option{
+    font-size: 14px !important;
+}
+
+#list-opcoes{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.container-tipo H3{
+    font-size: 20px;
+    font-weight: 700;
+    color:#2A2A2A;
+    margin-bottom: 24px;
+}
+
+.item-cardapio{
+    display:flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.item-cardapio img{
+    height: 90px;
+}
+
+.item-cardapio-descricoes{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.item-cardapio-descricoes H4, .item-cardapio-descricoes P{
+    margin: 0;
+    font-size: 14px;
+}
+
+.item-cardapio-descricoes H5{
+    color: #2A2A2A;
+    font-size: 12px;
+    margin: 0;
+}
+
+
+.item-cardapio-descricoes P{
+    color: #7F7F7F;
+    font-weight: 300;
+    font-size: 12px;
+}

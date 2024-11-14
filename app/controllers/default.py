@@ -5,8 +5,7 @@ from  app import app
 @app.route("/<user>")
 @app.route("/", defaults={"user":None})
 def login2(user):
-    return render_template('login.html',
-                           user=user)
+    return redirect('index')
 
 
 @app.route("/loginTeste", methods=['POST'])
