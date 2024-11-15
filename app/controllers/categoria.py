@@ -5,7 +5,8 @@ from app.util.token_provider import decodeLogin, verificar_token
 from datetime import datetime, timedelta
 
 
-@app.route("/getCategoriaOpcao")
+@app.route("/getCategoriaOpcao/<int:idTipo>")
+@app.route("/getCategoriaOpcao/")
 def getCategoriaOpcao(idTipo=None):
     # Consulta para buscar as categorias e suas respectivas opções de cardápio
     if idTipo:
@@ -21,7 +22,7 @@ def getCategoriaOpcao(idTipo=None):
                 CardapioOpcao.pathImg.label("opcao_pathImg")
             )
             .outerjoin(CardapioOpcao, CardapioOpcao.idTipo == CardapioTipo.id)
-            .filter_by(idTipo=idTipo)
+            .filter(CardapioTipo.id==idTipo)
             .all()
         )
     else:

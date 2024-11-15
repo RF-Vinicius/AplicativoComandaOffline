@@ -25,6 +25,7 @@ function renderDescricao(descricao, preco, observacao) {
 
 async function fetchOpcao() {
     try {
+        // Pega da url o id da opção
         const urlParams = new URLSearchParams(window.location.search);
         const idOpcao = urlParams.get('idOpcao');
         // Faz a requisição para a rota Flask que retorna o JSON
@@ -34,7 +35,9 @@ async function fetchOpcao() {
         renderImagem(data.pathImg, data.descricao);
         renderDescricao(data.descricao, data.preco, data.observacao);
 
-        console.log(data);
+        // Chama a função para criar a lista com os dados recebidos
+        fetchMaisPedidos("produtos-similares", data.idTipo);
+
     } catch (error) {
         console.error('Erro ao buscar os tipos de cardápio:', error);
     }
@@ -42,5 +45,6 @@ async function fetchOpcao() {
 
 
 document.addEventListener('DOMContentLoaded', () => {
+
     fetchOpcao();
 });
