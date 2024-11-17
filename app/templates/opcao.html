@@ -60,7 +60,7 @@
             </div>
         </div>
 
-        <div class="row mb-3">
+        <div class="row">
             <div class="col-12">
                 <div id="produtos-similares">
                     
@@ -71,7 +71,22 @@
         <!--Footer-->
         <div class = "row">
             <div class = col-12>
-                {% include 'footer.html' %}
+                <div class="footerAddPedidos">
+                    <div id="quantidade-pedido">
+                        <button id="decrementar" type="button" class="btn btn-light" onclick="changeQuantidade('-')" >-</button>
+                        <span id="quantidade">1</span>
+                        <button id="decrementar" type="button" class="btn btn-light" onclick="changeQuantidade('+')" >+</button>
+                    </div>
+    
+                    <div id="btn-add-pedido">
+                        <form action="{{ url_for('addPedidoCliente')}}" method="POST">
+                            <input type="hidden" id="idOpcao" name="idOpcao" value="">
+                            <input type="hidden" id="quantidadePedido" name="quantidadePedido" value="">
+                            <input type="hidden" id="observacaoPedido" name="observacaoPedido" value="">
+                            <button id="adicionar-pedido" type="submit" class="btn w-100"></button>
+                        </form>
+                    </div>
+                </div>
             </div>
         </div>
 

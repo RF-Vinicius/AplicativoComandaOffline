@@ -102,6 +102,8 @@ class PedidoItem(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     idCliente = db.Column(db.Integer, db.ForeignKey('cliente.id', name='fk_pedidoitem_cliente'))
     idOpcao = db.Column(db.Integer, db.ForeignKey('cardapioopcao.id', name='fk_pedidoitem_opcao'))
+    quantidadePedido = db.Column(db.Integer)
+    observacaoPedido = db.Column(db.String)
     idComanda = db.Column(db.Integer, db.ForeignKey('comanda.id', name='fk_pedidoitem_comanda'))
     idGarcon = db.Column(db.Integer)
     data = db.Column(db.DateTime)
@@ -109,11 +111,17 @@ class PedidoItem(db.Model):
     dataEntrega = db.Column(db.DateTime)
     avaliacao = db.Column(db.Integer)
     
-    def __init__(self, idCliente, idOpcao, data, status):
+    def __init__(self, idCliente, idOpcao, quantidadePedido, observacaoPedido,  idComanda, idGarcon, data, status):
         self.idCliente = idCliente
         self.idOpcao = idOpcao
+        self.quantidadePedido = quantidadePedido
+        self.observacaoPedido = observacaoPedido
+        self.idComanda = idComanda
+        self.idGarcon = idGarcon
         self.data = data
         self.status = status
+        self.dataEntrega = None
+        self.avaliacao = None
     
     def __repr__(self):
         return "<Pedido %r>" % self.id
@@ -126,6 +134,11 @@ class Comanda(db.Model):
     idCliente = db.Column(db.Integer, db.ForeignKey('cliente.id', name='fk_comanda_cliente'))
     mesa = db.Column(db.Integer, db.ForeignKey('cliente.idMesa', name='fk_comanda_mesa'))
     data = db.Column(db.DateTime)
+    
+    def __init__(self, idCliente, mesa, data):
+        self.idCliente = idCliente
+        self.mesa = mesa
+        self.data = data
 
     
 

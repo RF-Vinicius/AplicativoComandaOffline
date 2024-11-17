@@ -59,3 +59,54 @@
     border-color: #D0D5DD;
     font-size: 12px;
 }
+
+#quantidade-pedido{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ececec;
+    border-radius: 8px;
+    padding: 6px;
+}
+
+#decrementar, #incrementar, #quantidade {
+    font-size: 16px;
+    color: #313131;
+    font-weight: 500;
+}
+
+#quantidade {
+    margin: 0 12px;
+}
+
+#adicionar-pedido {
+    background-color: #C1F4FF;
+    border-radius: 8px;
+    height: 40px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 6px;
+}
+
+#adicionar-pedido h5 {
+    font-size: 14px;
+    margin: 0;
+    color: #313131;
+}
+
+.footerAddPedidos{
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    bottom: 0;
+    left: 0;              
+    width: 100%;         
+    padding: 10px 12px;
+    background-color: #FFF;
+    z-index: 1000;
+}
+
+#produtos-similares{
+    margin-bottom: 136px;
+}

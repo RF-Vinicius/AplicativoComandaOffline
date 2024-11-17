@@ -1,6 +1,6 @@
 from flask import render_template, redirect, request, flash, make_response
 from  app import app, db
-from app.models.tables import Cliente
+from app.models.tables import Cliente, Comanda
 from app.util.token_provider import encodeLogin, verificar_token
 from datetime import datetime, timedelta
 
@@ -15,8 +15,12 @@ def cadastrarCliente():
     idMesa = request.form.get('idMesa')
     
     new_cliente = Cliente(nome=nome, email=email, telefone=telefone, idMesa=idMesa)
-    
     db.session.add(new_cliente)
+    db.session.commit()
+    
+    
+    new_comanda = Comanda(idCliente=new_cliente.id, mesa=idMesa, data=datetime.now())
+    db.session.add(new_comanda)
     db.session.commit()
     
     #Salvar token na sessão do usuário
@@ -25,7 +29,9 @@ def cadastrarCliente():
                         "name": nome,
                         "email": email,
                         "telefone": telefone,
-                        "idMesa": idMesa
+                        "idMesa": idMesa,
+                        "idCliente": new_cliente.id,
+                        "idComanda": new_comanda.id
                     }
                     
     token = encodeLogin(payload_data)
