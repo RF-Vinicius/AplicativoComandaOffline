@@ -22,3 +22,7 @@ def login():
 def testebootstrap():
     return render_template('testebootstrap.html')
 
+@app.route("/pedidos")
+def pedidos():
+    return render_template('pedidos.html')
+

@@ -1,4 +1,4 @@
-from flask import render_template, redirect, request, flash, make_response
+from flask import render_template, redirect, request, make_response, jsonify
 from  app import app, db
 from app.models.tables import Cliente, PedidoItem
 from app.util.token_provider import decodeLogin
@@ -28,9 +28,43 @@ def addPedidoCliente():
     )
     
     db.session.add(new_pedido)
-    db.session.commit()
-    
-    print(f"pedido = idcliente: {new_pedido.idCliente}, idOpcao: {new_pedido.idOpcao}, quantidadePedido: {new_pedido.quantidadePedido}, observacaoPedido: {new_pedido.observacaoPedido}, idComanda: {new_pedido.idComanda}, idGarcon: {new_pedido.idGarcon}, data: {new_pedido.data}, status: {new_pedido.status}")
-    
+    db.session.commit()    
 
-    return make_response(redirect("index"))
+    return make_response(redirect("pedidos"))
+
+@app.route("/pedidos/getPedidos")
+def getPedidos():
+    token = request.cookies.get('cliente-token')
+    data = decodeLogin(token)
+    idComanda = data['idComanda']
+    
+    pedidos = PedidoItem.query.filter_by(idComanda=idComanda).all()
+    
+    listPedidos = []
+    """_summary_
+
+    new_pedido = PedidoItem(
+        idCliente=data['idCliente'],
+        idOpcao=idOpcao,
+        quantidadePedido=quantidadePedido,
+        observacaoPedido=observacaoPedido,
+        idComanda=data['idComanda'],
+        idGarcon=0,
+        data=datetime.now(),
+        status=1,
+    )
+    """
+    for pedido in pedidos:
+        listPedidos.append({
+            "idPedido": pedido.id,
+            "idCliente": pedido.idCliente,
+            "idOpcao": pedido.idOpcao,
+            "quantidadePedido": pedido.quantidadePedido,
+            "observacaoPedido": pedido.observacaoPedido,
+            "idComanda": pedido.idComanda,
+            "idGarcon": pedido.idGarcon,
+            "data": pedido.data,
+            "status": pedido.status
+        })
+    
+    return jsonify(listPedidos)
