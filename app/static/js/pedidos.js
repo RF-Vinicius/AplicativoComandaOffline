@@ -2,9 +2,8 @@
 async function renderPedidos() {
     try {
         // Fazendo a requisição ao endpoint
-
         const response = await fetch(`/pedidos/getPedidos`);
-        
+
         // Verifica se a requisição foi bem-sucedida
         if (!response.ok) {
             throw new Error("Erro ao buscar pedidos");
@@ -24,17 +23,20 @@ async function renderPedidos() {
             const pedidoDiv = document.createElement("div");
             pedidoDiv.classList.add("card", "mb-2", "p-2");
 
-            // Adicionando os detalhes do pedido
+            // Adicionando os detalhes do pedido com os novos campos
             pedidoDiv.innerHTML = `
                 <h5 class="card-title">Pedido #${pedido.idPedido}</h5>
-                <p><strong>Cliente:</strong> ${pedido.idCliente}</p>
-                <p><strong>Opção:</strong> ${pedido.idOpcao}</p>
+                <p><strong>Cliente:</strong> ${pedido.nomeCliente} (ID: ${pedido.idCliente})</p>
+                <p><strong>Opção:</strong> ${pedido.descricao}</p>
+                <p><strong>Preço:</strong> R$${pedido.preco.toFixed(2)}</p>
+                <p><img src="${pedido.pathImg}" alt="${pedido.descricao}" style="max-width: 100px;"/></p>
                 <p><strong>Quantidade:</strong> ${pedido.quantidadePedido}</p>
                 <p><strong>Observação:</strong> ${pedido.observacaoPedido || "Nenhuma"}</p>
                 <p><strong>Garçom:</strong> ${pedido.idGarcon}</p>
                 <p><strong>Status:</strong> ${pedido.status}</p>
                 <p><strong>Data:</strong> ${new Date(pedido.data).toLocaleString()}</p>
-                <p><strong>idComanda:</strong>${pedido.idComanda}</p>
+                <p><strong>Data de Entrega:</strong> ${pedido.dataEntrega ? new Date(pedido.dataEntrega).toLocaleString() : "Não entregue"}</p>
+                <p><strong>idComanda:</strong> ${pedido.idComanda}</p>
             `;
 
             // Adicionando o card à lista de pedidos
@@ -48,8 +50,7 @@ async function renderPedidos() {
     }
 }
 
-// Exemplo de uso: Chamar a função com um idComanda específico
+// Exemplo de uso: Chamar a função quando a página é carregada
 document.addEventListener("DOMContentLoaded", () => {
-    const idComanda = 1; // Substituir pelo ID correto da comanda
-    renderPedidos(idComanda);
+    renderPedidos();
 });
