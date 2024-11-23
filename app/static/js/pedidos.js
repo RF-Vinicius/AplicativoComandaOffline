@@ -19,7 +19,7 @@ async function renderPedidos() {
         listaPedidos.innerHTML = "";
 
         // Criando a listagem de pedidos
-        pedidos.forEach(pedido => {
+        pedidos['pedidos'].forEach(pedido => {
             const pedidoDiv = document.createElement("div");
             pedidoDiv.classList.add("card", "mb-2", "p-2");
 

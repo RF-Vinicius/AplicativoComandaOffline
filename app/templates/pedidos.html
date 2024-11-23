@@ -4,7 +4,7 @@
 
     <!--CSS-->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/util.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pedidos.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
 
 
@@ -25,6 +25,35 @@
   <body>
     
     <div class="container-fluid p-3">
+
+        <div class="row mb-3">
+          <div class="col-12">
+              <div class="topo-pedido">
+                  <a href="javascript:history.back()" class="back"><i class="fa-solid fa-arrow-left"></i> </a>
+                  <h3>Voltar</h3>
+              </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12">
+              <div class="input-group">
+                  <select class="custom-select" id="serach-categoria">
+                    <!--Trazer as opções de categorias aqui-->
+                  </select>
+              </div>
+          </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-12">
+            <div class="input-group">
+                <select class="custom-select" id="serach-status">
+                  <!--Trazer as opções de categorias aqui-->
+                </select>
+            </div>
+        </div>
+    </div>
 
         <div class="row mb-3">
             <div class="col-sm-12" id="lista-pedidos">
