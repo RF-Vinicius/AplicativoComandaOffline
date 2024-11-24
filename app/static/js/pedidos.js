@@ -195,6 +195,26 @@ function filterPedidos() {
     renderPedidos(categoriasFiltradas, true);
 }
 
+function renderBotaoPedirConta() {
+    const botaoPedirConta = document.getElementById('btn-pedir-conta');
+
+    if (pedidos.length != 0) {
+        let contaTotal = 0;
+        pedidos.forEach(pedido => {
+            if(pedido.status != 4) {
+                contaTotal += pedido.preco * pedido.quantidadePedido;
+            }
+        })
+
+        botaoPedirConta.innerHTML = `
+            <h6>Pedir a conta R$ ${contaTotal.toFixed(2)}</h6>
+        `;
+
+    }else {
+        botaoPedirConta.classList.add('d-none');
+    }
+}
+
 async function fetchData() {
     try {
         const response = await fetch('/pedidos/getPedidos');
@@ -209,6 +229,7 @@ async function fetchData() {
         renderPedidos(pedidos);
         renderFilters(categorias, statusPedidos);
         renderComanda(idComanda);
+        renderBotaoPedirConta();
 
         
     } catch (error) {
