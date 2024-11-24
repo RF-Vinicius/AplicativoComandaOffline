@@ -1,3 +1,7 @@
+hr {
+    margin: 0 0 0 0 !important;
+}
+
 .topo-pedido{
     display: flex;
     flex-direction: row;
@@ -6,4 +10,99 @@
     margin: 0 0 0px 0;
     align-items: center;
     height: 32px;
+}
+
+
+.topo-pedido h6 {
+    margin: 0 0 0 0;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+#comanda {
+    display: flex;
+    flex-direction: row;
+    justify-content: right;
+    align-items: center;
+    width: 100%;
+}
+
+#comanda h6 {
+    margin: 0 0 0 0;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.card-img-container {
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+
+.card-body h4{
+    margin: 0 0 4px 0;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.card-body h3 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+}
+
+.card-quantidade h4{
+    margin: 0 0 0px 0;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.container-status {
+    display: inline-flex; 
+    flex-direction: row;
+    justify-content: center; 
+    align-items: center; 
+    border-radius: 8px;
+    padding: 0 8px; 
+    width: auto; 
+    max-width: 100%; 
+    white-space: nowrap;
+    height: 25px;
+}
+
+.container-status h4{
+    font-size: 12px;
+    margin: 0 0 0 0;
+}
+
+.container-empty-pedido {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 0 0;
+    height: 100%;
+}
+
+.container-empty-pedido h2 {
+    font-size: 16px;
+    margin: 0 0 0 0;
+}
+
+.container-empty-pedido h6 {
+    font-size: 14px;
+    margin: 0 0 0 0;
+    font-weight: 400;
+}
+
+
+#btn-empty {
+    background-color: #C1F4FF;
+    border-radius: 8px;
+    height: 40px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 6px;
 }

@@ -30,7 +30,10 @@
           <div class="col-12">
               <div class="topo-pedido">
                   <a href="javascript:history.back()" class="back"><i class="fa-solid fa-arrow-left"></i> </a>
-                  <h3>Voltar</h3>
+                  <h6>Voltar</h6>
+                  <div id="comanda">
+                    
+                  </div>
               </div>
           </div>
         </div>
@@ -38,35 +41,48 @@
         <div class="row mb-3">
           <div class="col-12">
               <div class="input-group">
-                  <select class="custom-select" id="serach-categoria">
+                  <select class="custom-select" id="select-categoria">
                     <!--Trazer as opções de categorias aqui-->
                   </select>
               </div>
           </div>
-      </div>
+        </div>
 
       <div class="row mb-3">
         <div class="col-12">
             <div class="input-group">
-                <select class="custom-select" id="serach-status">
+                <select class="custom-select" id="select-status">
                   <!--Trazer as opções de categorias aqui-->
                 </select>
             </div>
         </div>
-    </div>
+      </div>
 
-        <div class="row mb-3">
-            <div class="col-sm-12" id="lista-pedidos">
-
-            </div>
+      <div class="row mb-3">
+        <div class="col-12">
+          <h6>Meus pedidos</h6>
         </div>
+      </div>
 
-        
-        <div class = "row">
-            <div class = col-12>
-                {% include 'footer.html' %}
-            </div>
-        </div>
+
+      <div class="row mb-3">
+          <div class="col-sm-12" id="lista-pedidos">
+
+          </div>
+      </div>
+
+      <div class="row mb-3">
+          <div class="col-12">
+            <!--Botões-->  
+          </div>
+      </div>
+
+      
+      <div class = "row">
+          <div class = col-12>
+              {% include 'footer.html' %}
+          </div>
+      </div>
 
 
     </div>

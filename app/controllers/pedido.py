@@ -91,24 +91,27 @@ def getPedidos():
                 "nomeCliente": pedido.nomeCliente
             })
             
-            if pedido.descricaoCategoria not in listCategoria:
+            if not any(categoria["descricaoCategoria"] == pedido.descricaoCategoria for categoria in listCategoria):
                 listCategoria.append(
                     {
                         "descricaoCategoria": pedido.descricaoCategoria,
                         "idCategoria": pedido.idCategoria
                     }
                 )
+
             
-            if pedido.status not in listStatus:
+            if not any(status["status"] == pedido.status for status in listStatus):
                 listStatus.append(
                     {
-                        "status": pedido.status}
-                )
+                        "status": pedido.status
+                    }
+    )
         
         listRetorno = {
             "pedidos": listPedidos,
             "categorias": listCategoria,
-            "status": listStatus
+            "status": listStatus,
+            "idComanda": idComanda
         }
         return jsonify(listRetorno)
     except Exception as e:
