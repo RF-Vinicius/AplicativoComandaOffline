@@ -2,45 +2,6 @@ var pedidos = [];
 
 // Função para buscar e renderizar os pedidos
 
-function renderStatusPedidos(idStatus, dataEntrega) {
-    const containerStatus = document.createElement("div");
-    containerStatus.classList.add("container-status");
-
-    switch (parseInt(idStatus)) {
-        case 1:
-            containerStatus.style.backgroundColor = "#DCDFE2";
-            containerStatus.innerHTML = `
-                <h4>Solicitado</h4>
-            `;
-            break;
-        case 2:
-            containerStatus.style.backgroundColor = "#87C0FF";
-            containerStatus.innerHTML = `
-                <h4>Em preparação</h4>
-            `;
-            break;
-        case 3:
-            containerStatus.style.backgroundColor = "#61CD7A";
-            containerStatus.innerHTML = `
-                <h4>Entregue ${dataEntrega}</h4>
-            `;
-            break;
-        case 4:
-            containerStatus.style.backgroundColor = "#FF6C6C";
-            containerStatus.innerHTML = `
-                <h4>Cancelado</h4>
-            `;
-            break;
-        default:
-            containerStatus.innerHTML = `
-                <h4>Status desconhecido</h4>
-            `;
-            break;
-    }
-
-    return containerStatus;
-
-}
 
 function renderPedidos(pedidos, isFiltered = false) {
     try {

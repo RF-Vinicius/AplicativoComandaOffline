@@ -13,3 +13,4 @@ cli = FlaskGroup(app)
 
 
 from app.controllers import default, teste, user, cadastroCliente, index, search, categoria, opcao, pedido
+from app.controllers.interno import pedidos

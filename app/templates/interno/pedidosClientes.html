@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+
+    <!--CSS-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/util.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pedidosClientes.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+
+
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/fontawesome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/brands.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/solid.css') }}">
+    <title>Hello, world!</title>
+  </head>
+  
+
+
+  <body>
+    
+    <div class="container-fluid p-3">
+
+        <!--Topo e Filtro-->
+        <div class = "row">
+            <div class = col-12>
+                {% include 'interno/topoPedidosClientes.html' %}
+            </div>
+        </div>
+
+        <!--Menu-->
+        <!--menu com três opções lado a lado (Novos, Preparo, Pronto)-->
+        <div class="row">
+          <div class="col-12">
+              <div class="menu-pedidos">
+                  <a class="menu-item" id="menu-novos" onclick="renderMenu('novo')">
+                      <span><i class="fa-solid fa-clipboard-list-check"></i></span>
+                      <span>Novos</span>
+                  </a>
+                  <a class="menu-item" id="menu-preparo" onclick="renderMenu('preparo')">
+                      <span><i class="fa-solid fa-clipboard-list-clock"></i></span>
+                      <span>Preparo</span>
+                  </a>
+                  <a class="menu-item" id="menu-pronto" onclick="renderMenu('pronto')">
+                      <span><i class="fa-solid fa-clipboard-list-check"></i></span>
+                      <span>Pronto</span>
+                  </a>
+              </div>
+          </div>
+      </div>
+
+      
+        <!--Footer-->
+        <div class = "row">
+            <div class = col-12>
+                {% include 'footer.html' %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: jQuery and Bootstrap Bundle (includes Popper) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/js/bootstrap.bundle.min.js') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/pedidosClientes.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/util.js') }}"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
+    -->
+  </body>
+</html>
