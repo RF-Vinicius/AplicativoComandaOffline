@@ -14,7 +14,7 @@ function renderPedidos(status) {
                         <div class="descricao-opcao-pedido">
                             <h3>Mesa ${pedido.mesa || '--'}</h4>
                             <h4>${pedido.descricao}</h5>
-                            <h5>Observação: ${pedido.observacao || '--'}</h5>
+                            <h5>Observação: ${pedido.observacaoPedido || '--'}</h5>
                             <h5>Quantidade: ${pedido.quantidadePedido || '--'}</h5>
                             <h5>${pedido.nomeCliente}</h5>
                         </div>
