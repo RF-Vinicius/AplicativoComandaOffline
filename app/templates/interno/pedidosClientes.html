@@ -35,21 +35,27 @@
 
         <!--Menu-->
         <!--menu com três opções lado a lado (Novos, Preparo, Pronto)-->
-        <div class="row">
+        <div class="row mb-3">
           <div class="col-12">
               <div class="menu-pedidos">
-                  <a class="menu-item" id="menu-novos" onclick="renderMenu('novo')">
-                      <span><i class="fa-solid fa-clipboard-list-check"></i></span>
+                  <a class="menu-item " id="menu-novos" onclick="renderMenu('novo')">
                       <span>Novos</span>
                   </a>
                   <a class="menu-item" id="menu-preparo" onclick="renderMenu('preparo')">
-                      <span><i class="fa-solid fa-clipboard-list-clock"></i></span>
                       <span>Preparo</span>
                   </a>
                   <a class="menu-item" id="menu-pronto" onclick="renderMenu('pronto')">
-                      <span><i class="fa-solid fa-clipboard-list-check"></i></span>
                       <span>Pronto</span>
                   </a>
+              </div>
+          </div>
+      </div>
+
+      <!--List-->
+      <div class="row">
+          <div class="col-12">
+              <div class="list-pedidos" id="list-pedidos">
+                
               </div>
           </div>
       </div>

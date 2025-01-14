@@ -49,13 +49,11 @@ def getPedidosClientes():
             .outerjoin(Mesa, Mesa.id == Comanda.mesa)
             .all()
         )
-
-        df_status = pd.DataFrame(pedidos).groupby("status").size().reset_index(name="count")
         
         # Construção da lista de pedidos
         listPedidos = []
         listCategoria = []
-        listStatus = []
+        listMesa = []
         for pedido in pedidos:
             listPedidos.append({
                 "idPedido": pedido.idPedido,
@@ -85,21 +83,47 @@ def getPedidosClientes():
                 )
 
             
-            if not any(status["status"] == pedido.status for status in listStatus):
-                listStatus.append(
+            if not any(mesa["mesa"] == pedido.mesa for mesa in listMesa):
+                listMesa.append(
                     {
-                        "status": pedido.status
+                        "idMesa": pedido.idMesa,
+                        "mesa": pedido.mesa
                     }
             
-            
-    )
+                )
         
         listRetorno = {
             "pedidos": listPedidos,
             "categorias": listCategoria,
-            "status": listStatus,
-            "quantidadeStatus": df_status.values.tolist()
+            "mesa": listMesa,
         }
         return jsonify(listRetorno)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+    
+
+# Função que altera o status de um pedido
+@app.route("/pedidos/updateStatus", methods=["POST"])
+def updateStatus():
+    try:
+        data = request.json
+        idPedido = data.get("idPedido")
+        status = data.get("novoStatus")
+
+        # Valida os parâmetros recebidos
+        if not idPedido or not status:
+            return jsonify({"error": "ID do pedido e novo status são obrigatórios."}), 400
+
+        # Busca o pedido no banco de dados
+        pedido = PedidoItem.query.filter_by(id=idPedido).first()
+        if not pedido:
+            return jsonify({"error": "Pedido não encontrado."}), 404
+
+        # Atualiza o status do pedido
+        pedido.status = status
+        db.session.commit()
+
+        return jsonify({"success": "Pedido alterado com sucesso!"}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    

@@ -18,3 +18,130 @@
     margin: 0 0 0px 0;
     padding: 0 24px;
 }
+
+.option-active{
+    border-bottom: 2px solid #121212;
+}
+
+.circle-count {
+    display: inline-flex;        
+    justify-content: center;       
+    align-items: center;           
+    width: 25px;
+    height: 25px;              
+    border: 1px solid #121212;        
+    border-radius: 50%;            
+    font-size: 12px;              
+    font-weight: bold;             
+    background-color: #FFF;     
+    min-width: 0;   
+    margin-left: 4px;
+  }
+
+  .menu-item {
+    padding-bottom: 6px;
+  }
+  
+  .circle-active {
+    background-color: #121212;
+    color: #FFF;
+  }
+
+  .container-opcao-pedido {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    align-items: start;
+    padding: 12px;
+    border: 1px solid #DFDFDF;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.descricao-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; 
+    align-items: start;
+    width: 100%;
+}
+
+.descricao-opcao-pedido {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    flex: 1; /* Faz com que este elemento ocupe o espaço restante */
+    padding-right: 16px; /* Adiciona espaçamento entre a descrição e a hora */
+    gap: 4px; /* Define o espaçamento entre os itens da coluna */
+}
+
+
+  .descricao-opcao-pedido H3 {
+    font-size: 14px;
+    color: #121212;
+    margin: 0;
+  }
+
+  .descricao-opcao-pedido H4 {
+    font-size: 12px;
+    color: #121212;
+    margin: 0;
+  }
+
+  .descricao-opcao-pedido H5 {
+    font-size: 12px;
+    font-weight: 400;
+    color: #868686;
+    margin: 0;
+  }
+
+  .hour-opcao-pedido {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    padding: 0;
+    height: 100%;
+}
+
+  .hour-opcao-pedido H5 {
+    font-size: 12px;
+    font-weight: 400;
+    color: #868686;
+  }
+
+  .acoes-opcao-pedido{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+
+
+.btn-primary-opcao {
+    border-radius: 10px;
+    background-color: #C1F4FF;
+    height: 40px;
+    border: none;
+    padding: 0 12px;    
+}
+
+.btn-primary-opcao h6 {
+    font-size: 14px;
+    margin: 0 0 0 0;
+}
+
+.btn-secundary-opcao {
+    border-radius: 10px;
+    height: 40px;
+    background-color: #FFF;
+    border: 1px solid #121212;
+    padding: 0 12px;    
+}
+
+.btn-secundary-opcao h6 {
+    font-size: 14px;
+    margin: 0 0 0 0;
+}
