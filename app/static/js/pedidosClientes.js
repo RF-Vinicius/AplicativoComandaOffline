@@ -1,11 +1,74 @@
 var pedidos = [];
 
-function renderPedidos(status) {
+function filterPedidos() {
+    const termoBusca = document.getElementById('search-pedidos').value.toLowerCase();
+    const idCategoria = document.getElementById('serach-categoria').value;
+    const idMesa = document.getElementById('serach-mesas').value;
+
+    const pedidosFiltrados = pedidos.filter(pedido => {
+
+        const correspondeCategoria = idCategoria === '-1' || pedido.idCategoria.toString() === idCategoria;
+        const correspondeMesa = idMesa === '-1' || pedido.mesa.toString() === idMesa;
+
+        const correspondeBusca = termoBusca === '' || 
+            (pedido.nomeCliente && pedido.nomeCliente.toLowerCase().includes(termoBusca)) ||
+            (pedido.descricao && pedido.descricao.toLowerCase().includes(termoBusca)) ||
+            (pedido.observacaoPedido && pedido.observacaoPedido.toLowerCase().includes(termoBusca));
+
+        return correspondeCategoria && correspondeMesa && correspondeBusca;
+    });
+
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const page = urlParams.get('page');
+
+    
+    switch (page) {
+        case "novo":
+            renderPedidos(1, pedidosFiltrados);
+            break;
+        case "preparo":
+            renderPedidos(2, pedidosFiltrados);
+            break;
+        case "pronto":
+            renderPedidos(3, pedidosFiltrados);
+            break;
+    }
+}
+
+
+function renderPedidos(status, pedidosClientes = pedidos) {
     const list = document.getElementById('list-pedidos');
     list.innerHTML = '';
+    var button = document.createElement('div')
+    button.innerHTML = '';
 
-    pedidos.forEach(pedido => {
+    pedidosClientes.forEach(pedido => {
         if (status == pedido.status) {
+
+
+            switch (parseInt(status)){
+                case 1:
+                    button = `<div class="acoes-opcao-pedido">
+                        <button onclick="updateStatus('5', ${pedido.idPedido})" class="btn-secundary-opcao">Recusar</button>
+                        <button onclick="updateStatus('2', ${pedido.idPedido})" class="btn-primary-opcao">Aceitar</button>
+                    </div>`;
+                    break;
+                case 2:
+                    button = `<div class="acoes-opcao-pedido">
+                        <button onclick="updateStatus('5', ${pedido.idPedido})" class="btn-secundary-opcao">Recusar</button>
+                        <button onclick="updateStatus('3', ${pedido.idPedido})" class="btn-primary-opcao">Pronto</button>
+                    </div>`;
+                    break;
+                case 3:
+                    button = `<div class="acoes-opcao-pedido">
+                        <button onclick="updateStatus('5', ${pedido.idPedido})" class="btn-secundary-opcao">Recusar</button>
+                        <button onclick="updateStatus('4', ${pedido.idPedido})" class="btn-primary-opcao">Entregue</button>
+                    </div>`;
+                    break;
+
+            }
+
 
             const opcaoHTML = `
                 
@@ -22,16 +85,15 @@ function renderPedidos(status) {
                         <div class="hour-opcao-pedido">
                             <h5>${new Date(pedido.data).toLocaleString("pt-BR", {timeStyle: "short" })}</h5>
                         </div>
+
                     </div>
 
-                    <div class="acoes-opcao-pedido">
-                        <button onclick="updateStatus('5', ${pedido.idPedido})" class="btn-secundary-opcao">Recusar</button>
-                        <button onclick="updateStatus('2', ${pedido.idPedido})" class="btn-primary-opcao">Aceitar</button>
-                    </div>
+                    ${button}
                 </div>
                 
             `;
 
+            
             list.insertAdjacentHTML('beforeend', opcaoHTML);
         }
     });
@@ -51,11 +113,11 @@ async function updateStatus(novoStatus, idPedido) {
         if (response.ok) {
             const result = await response.json();
             console.log(result.message);
-            // Atualizar a lista local de pedidos
+
             pedidos = pedidos.map(pedido =>
                 pedido.idPedido === idPedido ? { ...pedido, status: novoStatus } : pedido
             );
-            renderMenu("novo"); // Re-renderizar o menu
+            renderMenu("novo");
         } else {
             console.error('Erro ao atualizar status do pedido.');
         }
@@ -66,6 +128,9 @@ async function updateStatus(novoStatus, idPedido) {
 
 
 function renderMenu(page) {
+
+    setUrlParam('page', page);
+
     const novo = document.getElementById('menu-novos');
     const preparo = document.getElementById('menu-preparo');
     const pronto = document.getElementById('menu-pronto');
@@ -73,9 +138,7 @@ function renderMenu(page) {
     let count_novo = 0;
     let count_preparo = 0;
     let count_pronto = 0;
-    //Continuar daqui a criação do menu
-
-    // Limpa elementos existentes
+    
     novo.innerHTML = '';
     preparo.innerHTML = '';
     pronto.innerHTML = '';
@@ -131,17 +194,15 @@ function renderMenu(page) {
     if (page == "novo") {
         contador_novo.classList.add("circle-active");
         novo.classList.add("option-active");
-        renderPedidos(1);
     } else if (page == "preparo") {
         contador_preparo.classList.add("circle-active");
         preparo.classList.add("option-active");
-        renderPedidos(2);
     } else if (page == "pronto") {
         contador_pronto.classList.add("circle-active");
         pronto.classList.add("option-active");
-        renderPedidos(3);
     }
 
+    filterPedidos();
 
 }
 
@@ -176,11 +237,15 @@ async function fetchData() {
 
         pedidos = data["pedidos"];
 
+        const urlParams = new URLSearchParams(window.location.search);
+        const page = urlParams.get('page');
 
-    
-        console.log(mesa);
-        console.log(pedidos);
-        renderMenu("novo", pedidos);
+        if (page) {
+            renderMenu(page);
+        } else {
+            renderMenu("novo");
+        }
+        
         preencherSelect(categorias);
         
     } catch (error) {
@@ -188,10 +253,13 @@ async function fetchData() {
     }
 }
 
-// Exemplo de uso: Chamar a função quando a página é carregada
+
 document.addEventListener("DOMContentLoaded", () => {
     fetchData();
 
-    //document.getElementById('select-categoria').addEventListener('change', filterPedidos);
-    //document.getElementById('select-status').addEventListener('change', filterPedidos);
+    
+    document.getElementById('serach-categoria').addEventListener('change', filterPedidos);
+    document.getElementById('serach-mesas').addEventListener('change', filterPedidos);
+    document.getElementById('search-pedidos').addEventListener('input', filterPedidos);
+
 });

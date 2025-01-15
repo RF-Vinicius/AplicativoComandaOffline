@@ -121,6 +121,8 @@ def updateStatus():
 
         # Atualiza o status do pedido
         pedido.status = status
+        if int(status) == 4:
+            pedido.dataEntrega = datetime.now()
         db.session.commit()
 
         return jsonify({"success": "Pedido alterado com sucesso!"}), 200

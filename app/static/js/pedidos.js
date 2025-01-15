@@ -44,8 +44,12 @@ function renderPedidos(pedidos, isFiltered = false) {
                 `
                 const pedidoBody = document.createElement("div");
                 pedidoBody.classList.add("card-body", "col-7");
+                
+                const data = new Date(pedido.dataEntrega);
+                // Extrai a hora e os minutos
+                const horaMinutos = data.toLocaleTimeString("pt-BR", { timeStyle: "short" });
 
-                const statusContainer = renderStatusPedidos(pedido.status, pedido.dataEntrega);
+                const statusContainer = renderStatusPedidos(pedido.status, horaMinutos);
                 pedidoBody.appendChild(statusContainer); // Adiciona o status ao corpo do card
 
                 pedidoBody.innerHTML += `
