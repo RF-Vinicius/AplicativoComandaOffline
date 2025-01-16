@@ -146,3 +146,17 @@
     font-size: 14px;
     margin: 0 0 0 0;
 }
+
+.container-empty-pedido {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 0 0 0;
+  height: 100%;
+}
+
+.container-empty-pedido H2{
+  
+  font-size: 16px;
+}

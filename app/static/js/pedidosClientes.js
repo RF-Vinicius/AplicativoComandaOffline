@@ -43,59 +43,67 @@ function renderPedidos(status, pedidosClientes = pedidos) {
     var button = document.createElement('div')
     button.innerHTML = '';
 
-    pedidosClientes.forEach(pedido => {
-        if (status == pedido.status) {
+    listPedidos = pedidosClientes.filter(pedido => pedido.status == status);
 
+    if (listPedidos.length === 0) {
+        list.innerHTML = `
+                <div class="container-empty-pedido">
+                    <img src="/static/img/empty.png" alt="Caixa vazia">
+                    <h2>Nenhum pedido encontrado!</h2>
+                </div>
+            `;
+        return;
 
-            switch (parseInt(status)){
-                case 1:
-                    button = `<div class="acoes-opcao-pedido">
-                        <button onclick="updateStatus('5', ${pedido.idPedido})" class="btn-secundary-opcao">Recusar</button>
-                        <button onclick="updateStatus('2', ${pedido.idPedido})" class="btn-primary-opcao">Aceitar</button>
-                    </div>`;
-                    break;
-                case 2:
-                    button = `<div class="acoes-opcao-pedido">
-                        <button onclick="updateStatus('5', ${pedido.idPedido})" class="btn-secundary-opcao">Recusar</button>
-                        <button onclick="updateStatus('3', ${pedido.idPedido})" class="btn-primary-opcao">Pronto</button>
-                    </div>`;
-                    break;
-                case 3:
-                    button = `<div class="acoes-opcao-pedido">
-                        <button onclick="updateStatus('5', ${pedido.idPedido})" class="btn-secundary-opcao">Recusar</button>
-                        <button onclick="updateStatus('4', ${pedido.idPedido})" class="btn-primary-opcao">Entregue</button>
-                    </div>`;
-                    break;
+    }
+    listPedidos.forEach(pedido => {
+        
+        switch (parseInt(status)){
+            case 1:
+                button = `<div class="acoes-opcao-pedido">
+                    <button onclick="updateStatus('5', ${pedido.idPedido})" class="btn-secundary-opcao">Recusar</button>
+                    <button onclick="updateStatus('2', ${pedido.idPedido})" class="btn-primary-opcao">Aceitar</button>
+                </div>`;
+                break;
+            case 2:
+                button = `<div class="acoes-opcao-pedido">
+                    <button onclick="updateStatus('5', ${pedido.idPedido})" class="btn-secundary-opcao">Recusar</button>
+                    <button onclick="updateStatus('3', ${pedido.idPedido})" class="btn-primary-opcao">Pronto</button>
+                </div>`;
+                break;
+            case 3:
+                button = `<div class="acoes-opcao-pedido">
+                    <button onclick="updateStatus('5', ${pedido.idPedido})" class="btn-secundary-opcao">Recusar</button>
+                    <button onclick="updateStatus('4', ${pedido.idPedido})" class="btn-primary-opcao">Entregue</button>
+                </div>`;
+                break;
 
-            }
+        }
 
-
-            const opcaoHTML = `
-                
-                <div class="container-opcao-pedido">
-                    <div class="descricao-container">
-                        <div class="descricao-opcao-pedido">
-                            <h3>Mesa ${pedido.mesa || '--'}</h4>
-                            <h4>${pedido.descricao}</h5>
-                            <h5>Observação: ${pedido.observacaoPedido || '--'}</h5>
-                            <h5>Quantidade: ${pedido.quantidadePedido || '--'}</h5>
-                            <h5>${pedido.nomeCliente}</h5>
-                        </div>
-
-                        <div class="hour-opcao-pedido">
-                            <h5>${new Date(pedido.data).toLocaleString("pt-BR", {timeStyle: "short" })}</h5>
-                        </div>
-
+        const opcaoHTML = `
+            
+            <div class="container-opcao-pedido">
+                <div class="descricao-container">
+                    <div class="descricao-opcao-pedido">
+                        <h3>Mesa ${pedido.mesa || '--'}</h4>
+                        <h4>${pedido.descricao}</h5>
+                        <h5>Observação: ${pedido.observacaoPedido || '--'}</h5>
+                        <h5>Quantidade: ${pedido.quantidadePedido || '--'}</h5>
+                        <h5>${pedido.nomeCliente}</h5>
                     </div>
 
-                    ${button}
-                </div>
-                
-            `;
+                    <div class="hour-opcao-pedido">
+                        <h5>${new Date(pedido.data).toLocaleString("pt-BR", {timeStyle: "short" })}</h5>
+                    </div>
 
+                </div>
+
+                ${button}
+            </div>
             
-            list.insertAdjacentHTML('beforeend', opcaoHTML);
-        }
+        `;
+  
+        list.insertAdjacentHTML('beforeend', opcaoHTML);
+        
     });
 }
 
