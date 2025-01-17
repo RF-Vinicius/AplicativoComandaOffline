@@ -101,4 +101,13 @@ a, a:visited, a:hover, a:active {
     width: 20px !important;  /* Ajuste o tamanho conforme necessário */
 }
 
-/*Fim carousel*/
+.filter-topo{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 0px 0;
+}
+.search-pedidos{
+    margin-left: 6px;
+}

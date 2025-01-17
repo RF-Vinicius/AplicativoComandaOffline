@@ -125,7 +125,15 @@ async function updateStatus(novoStatus, idPedido) {
             pedidos = pedidos.map(pedido =>
                 pedido.idPedido === idPedido ? { ...pedido, status: novoStatus } : pedido
             );
-            renderMenu("novo");
+
+            if (parseInt(novoStatus) == 3) {
+                renderMenu("preparo");
+            } else if (parseInt(novoStatus) == 4) {
+                renderMenu("pronto");
+            } else {
+             renderMenu("novo");
+            }
+
         } else {
             console.error('Erro ao atualizar status do pedido.');
         }
