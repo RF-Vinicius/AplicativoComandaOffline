@@ -1,5 +1,16 @@
 var listMesas = [];
 
+function filtrarMesa(tipo = null) {
+    const termoBusca = document.getElementById('search-mesa').value.toLowerCase();
+
+    // Filtrando diretamente usando filter()
+    const listMesasFilter = listMesas.filter(mesa => {
+        return termoBusca === '' || String(mesa.numero).toLowerCase().includes(termoBusca);
+    });
+
+    // Renderiza as mesas filtradas corretamente
+    renderMesas(listMesasFilter);
+}
 
 
 function renderMesas(listMesasFilter = listMesas) {
@@ -7,6 +18,16 @@ function renderMesas(listMesasFilter = listMesas) {
     container.innerHTML = '';
     var listMesasRow = [];
     var length = 0;
+
+    if (listMesasFilter.length === 0) {
+        container.innerHTML = `
+            <div class="container-empty-mesa">
+                    <img src="/static/img/empty.png" alt="Caixa vazia">
+                    <h2>Nenhuma mesa encontrada!</h2>
+                </div>
+            `;
+        return;
+    }
 
     listMesasFilter.forEach(mesa => {
         length++;
@@ -19,11 +40,27 @@ function renderMesas(listMesasFilter = listMesas) {
             containerMesa.className = 'container-mesa-row';
 
             listMesasRow.forEach(mesa => {
-                const mesaHTML = `
-                    <a class="mesa" href="/interno/mesa/${mesa.numero}">
+
+                if (mesa.status == 1) {
+                    var mesaHTML = `
+                    <a class="mesa disponivel" href="/interno/mesa/${mesa.numero}">
                         <h4>${mesa.numero}</h4>
                     </a>
                 `;
+                } else if (mesa.status == 2) {
+                    var mesaHTML = `
+                    <a class="mesa ocupada" href="/interno/mesa/${mesa.numero}">
+                        <h4>${mesa.numero}</h4>
+                    </a>
+                `;
+                }else {
+                    var mesaHTML = `
+                    <a class="mesa reservada" href="/interno/mesa/${mesa.numero}">
+                        <h4>${mesa.numero}</h4>
+                    </a>
+                `;
+                }
+                
 
                 containerMesa.innerHTML += mesaHTML;
             })
@@ -56,8 +93,6 @@ document.addEventListener("DOMContentLoaded", () => {
     fetchData();
 
     
-    //document.getElementById('serach-categoria').addEventListener('change', filterPedidos);
-    //document.getElementById('serach-mesas').addEventListener('change', filterPedidos);
-    //document.getElementById('search-pedidos').addEventListener('input', filterPedidos);
+    document.getElementById('search-mesa').addEventListener('input', filtrarMesa);
 
 });

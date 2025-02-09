@@ -1,0 +1,56 @@
+.menu-comandas{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 0px 0;
+    padding: 0 24px;
+}
+
+.option-active{
+    border-bottom: 2px solid #121212;
+}
+
+.menu-item {
+    padding-bottom: 6px;
+  }
+
+
+.comanda-item {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: start;
+    border: 1px solid #DFDFDF;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.comanda-info{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    width: 100%;
+}
+
+.comanda-info H3 {
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+}
+
+.comanda-info H4 {
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+}
+
+.comanda-mesa {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}

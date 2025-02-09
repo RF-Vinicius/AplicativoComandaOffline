@@ -7,11 +7,13 @@ from datetime import datetime, timedelta
 
 @app.route("/addPedidoCliente", methods=['POST'])
 def addPedidoCliente():
-    #Pegar valores do token de autenticação
+    
     token = request.cookies.get('cliente-token')
+    
+    if not token:
+        return jsonify({"error": "Token não encontrado"}), 401
+    
     data = decodeLogin(token)
-    x = data['idCliente']
-    y = data['idComanda']
     idOpcao = request.form.get('idOpcao')
     quantidadePedido = request.form.get('quantidadePedido')
     observacaoPedido = request.form.get('observacaoPedido')

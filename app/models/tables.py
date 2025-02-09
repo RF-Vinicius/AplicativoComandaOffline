@@ -134,11 +134,13 @@ class Comanda(db.Model):
     idCliente = db.Column(db.Integer, db.ForeignKey('cliente.id', name='fk_comanda_cliente'))
     mesa = db.Column(db.Integer, db.ForeignKey('cliente.idMesa', name='fk_comanda_mesa'))
     data = db.Column(db.DateTime)
+    status = db.Column(db.String)
     
-    def __init__(self, idCliente, mesa, data):
+    def __init__(self, idCliente, mesa, data, status):
         self.idCliente = idCliente
         self.mesa = mesa
         self.data = data
+        self.status = status
 
     
 

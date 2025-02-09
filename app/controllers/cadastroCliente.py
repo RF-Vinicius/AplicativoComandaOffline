@@ -1,6 +1,6 @@
 from flask import render_template, redirect, request, flash, make_response
 from  app import app, db
-from app.models.tables import Cliente, Comanda
+from app.models.tables import Cliente, Comanda, Mesa
 from app.util.token_provider import encodeLogin, verificar_token
 from datetime import datetime, timedelta
 
@@ -19,11 +19,15 @@ def cadastrarCliente():
     db.session.commit()
     
     
-    new_comanda = Comanda(idCliente=new_cliente.id, mesa=idMesa, data=datetime.now())
+    new_comanda = Comanda(idCliente=new_cliente.id, mesa=idMesa, data=datetime.now(), status="1")
     db.session.add(new_comanda)
     db.session.commit()
     
-    #Salvar token na sessão do usuário
+    #update no status da Mesa
+    update_mesa = Mesa.query.filter_by(id=idMesa).first()
+    update_mesa.status = 2
+    db.session.commit()
+    
     payload_data = {
                         "sub": "ComApp",
                         "name": nome,
