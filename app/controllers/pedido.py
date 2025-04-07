@@ -13,26 +13,29 @@ def addPedidoCliente():
     if not token:
         return jsonify({"error": "Token não encontrado"}), 401
     
-    data = decodeLogin(token)
-    idOpcao = request.form.get('idOpcao')
-    quantidadePedido = request.form.get('quantidadePedido')
-    observacaoPedido = request.form.get('observacaoPedido')
-    
-    new_pedido = PedidoItem(
-        idCliente=data['idCliente'],
-        idOpcao=idOpcao,
-        quantidadePedido=quantidadePedido,
-        observacaoPedido=observacaoPedido,
-        idComanda=data['idComanda'],
-        idGarcon=0,
-        data=datetime.now(),
-        status=1,
-    )
-    
-    db.session.add(new_pedido)
-    db.session.commit()    
+    try:
+        data = decodeLogin(token)
+        idOpcao = request.form.get('idOpcao')
+        quantidadePedido = request.form.get('quantidadePedido')
+        observacaoPedido = request.form.get('observacaoPedido')
+        
+        new_pedido = PedidoItem(
+            idCliente=data['idCliente'],
+            idOpcao=idOpcao,
+            quantidadePedido=quantidadePedido,
+            observacaoPedido=observacaoPedido,
+            idComanda=data['idComanda'],
+            idGarcon=0,
+            data=datetime.now(),
+            status=1,
+        )
+        
+        db.session.add(new_pedido)
+        db.session.commit()    
 
-    return make_response(redirect("pedidos"))
+        return make_response(redirect("pedidos"))
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 @app.route("/pedidos/getPedidos")
